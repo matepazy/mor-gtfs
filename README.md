@@ -1,12 +1,19 @@
 # Mór helyi autóbusz-menetrendje GTFS-formátumban
 
-[![Licenc: CC BY-SA 4.0](https://img.shields.io/badge/licenc-CC%20BY--SA%204.0-blue)](LICENSE)
+## Letöltés
 
-**Projektlicenc:** [Creative Commons Nevezd meg! – Így add tovább! 4.0 Nemzetközi (CC BY-SA 4.0)](LICENSE). A megállóhelyadatok licence [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+**[GTFS-adatcsomag letöltése (mor-gtfs.zip)](https://github.com/matepazy/mor-gtfs/releases/latest/download/mor-gtfs.zip)** · [Korábbi kiadások](https://github.com/matepazy/mor-gtfs/releases)
 
 A GTFS-adatcsomag a 2025. április 28-tól érvényes móri helyi autóbusz-menetrend közösségi átirata. Az 1-es, 1A, 2-es és 3-as vonal 44 járatát és 39 fel- és leszállóhelyét tartalmazza. Az adatcsomag megőrzi az irányonkénti útvonalakat, az egy járaton belül ismételten érintett megállókat és a Zimmermann iskolát érintő betéréseket. A szolgáltatási naptár 2025. április 28-tól 2027. augusztus 31-ig tart, mindkét napot beleértve.
 
-**[A GTFS-adatcsomag letöltése a legújabb GitHub-kiadásból](https://github.com/matepazy/mor-gtfs/releases/latest)**
+## Licencek
+
+| Mire vonatkozik? | Licenc |
+| --- | --- |
+| Projektkód és dokumentáció | [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](LICENSE) |
+| Megállóhely-adatbázis (`stops.csv` és a GTFS-csomagban található `stops.txt`) | [Open Database License 1.0 (ODbL 1.0)](https://opendatacommons.org/licenses/odbl/1-0/) |
+
+A megállóhely-adatbázis OpenStreetMap-adatokat is tartalmaz. © OpenStreetMap-közreműködők. [Forrásmegjelölés](https://www.openstreetmap.org/copyright)
 
 ## Az adatcsomag előállítása
 
@@ -27,5 +34,4 @@ A naptár forrásai a [2024/25-ös](https://njt.jog.gov.hu/jogszabaly/2024-32-20
 
 - A feldolgozott PDF megegyezik a szolgáltató honlapján közzétett összvonalas menetrenddel. Mind a 666 felszállásra meghirdetett indulási időpont egyezik a megállóhelyi menetrendekkel. A megállósorrendeket a vonalhálózati térkép alapján is ellenőriztük. [Összvonalas menetrend](https://helyi.morikozlekedes.hu/letoltes/menetrend/osszvonalas-menetrend.pdf) · [Megállóhelyi menetrendek](https://helyi.morikozlekedes.hu/megallohely/) · [Vonalhálózati térkép](https://helyi.morikozlekedes.hu/vonalhalozat.html)
 - A `stops.csv` megállóhelyenként feltünteti a koordináták forrását. Térképi adatok alapján becsült helyszínek a vasútállomás és az Akai úti bevásárlóközpont mindkét irányú megállója, a Hammerstein utca városközpont felé eső megállója, az autóbusz-állomás érkezési pontja és a Velegi úti lakótelep végállomása. [Vasútállomási térkép](https://helyi.morikozlekedes.hu/letoltes/terkepek/vasutallomas.pdf) · [Városközponti térkép](https://helyi.morikozlekedes.hu/letoltes/terkepek/varoskozpont.pdf) · [Megállóhelyi tájékoztató](https://helyi.morikozlekedes.hu/megallohely/) · [KTI Volánbusz GTFS](https://gtfs.kti.hu/public-gtfs/volanbusz_gtfs.zip)
-- A megállóhelyadatok OpenStreetMap-adatokat is tartalmaznak. © OpenStreetMap-közreműködők. [Forrásmegjelölés](https://www.openstreetmap.org/copyright) · [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
 - A MobilityData GTFS-ellenőrzőjének 8.0.1-es verziója nem talált hibát. Egy figyelmeztetést jelzett, mert a GTFS-ben nincs külön szerepkör a térképi adatforrás megjelölésére. Az információs jelzések az iskolai szünetekre és arra vonatkoznak, hogy ez az ellenőrzőverzió még nem ismeri az opcionális `licenses.txt` táblát. [MobilityData GTFS Validator](https://github.com/MobilityData/gtfs-validator)
