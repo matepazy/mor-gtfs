@@ -1,0 +1,41 @@
+stop_id,stop_name,stop_lat,stop_lon,platform_code,coordinate_source,parent_station,location_type
+station,Autóbusz-állomás,47.369567,18.215948,,KTI Volánbusz GTFS hkir_665577,,1
+station_out,Autóbusz-állomás,47.3698549,18.2160760,4,OSM node 12458845639,station,0
+station_in,Autóbusz-állomás,47.3695898,18.2155051,,OSM node 8592823396 (arrival point inferred),station,0
+school,Zimmermann iskola,47.3660944,18.2097374,,OSM node 7456955503,,0
+hospital,Kórház bejárati út,47.3678575,18.2109039,,OSM node 3474939159,,0
+piac,Vértes Áruház (Piac),47.3716921,18.2082156,,OSM node 4421926389 and operator town-centre map,,0
+park,Vértes Áruház (Szent István park),47.3723035,18.2095666,,OSM node 7579591961 and operator town-centre map,,0
+dozsa,Vértes Áruház (Dózsa György utca),47.3710076,18.2097196,,OSM node 7628360687 and operator town-centre map,,0
+zene_n,Zeneiskola,47.3766230,18.2045440,,OSM node 7456955496,,0
+zene_s,Zeneiskola,47.3767625,18.2043242,,OSM node 7456955495,,0
+rakoczi_n,Rákóczi Ferenc utca,47.3796581,18.2033881,,OSM node 7456955493,,0
+rakoczi_s,Rákóczi Ferenc utca,47.3793221,18.2033694,,OSM node 7456955494,,0
+kolcsey_n,Kölcsey Ferenc utca,47.3853662,18.2012370,,OSM node 7456955492,,0
+kolcsey_s,Kölcsey Ferenc utca,47.3850611,18.2011968,,OSM node 7456955491,,0
+major,Major utca,47.3883880,18.2001454,,OSM node 7456955490,,0
+petofi_w,Petőfi Sándor utca,47.3702620,18.2036188,,OSM node 7456955504,,0
+petofi_e,Petőfi Sándor utca,47.3702044,18.2040278,,OSM node 2434385706,,0
+deak_w,Deák Ferenc utca,47.3693973,18.1983054,,OSM node 7456955505,,0
+deak_e,Deák Ferenc utca,47.3693093,18.1985417,,OSM node 2434385705,,0
+rail_road_w,Vasútállomás bejárati út,47.3672536,18.1924045,,OSM node 7456955507,,0
+rail_road_e,Vasútállomás bejárati út,47.3672219,18.1926578,,OSM node 2434385704,,0
+velegi_w,Velegi út 2.,47.3655787,18.1892019,,OSM node 7456955506,,0
+velegi_e,Velegi út 2.,47.3657644,18.1899200,,OSM node 2434385703,,0
+estate,Velegi úti lakótelep,47.3625847,18.1832099,,OSM node 8592823380 (local terminal inferred),,0
+kapucinus_e,Kapucinus tér,47.3743118,18.2137467,,OSM node 6264748206,,0
+kapucinus_w,Kapucinus tér,47.3743545,18.2134652,,OSM node 7456955502,,0
+chapel,"Hunyadi utca, kápolna",47.3760492,18.2216943,,OSM node 7456955501,,0
+hunyadi,Hunyadi utca,47.3805054,18.2187921,,OSM node 7456955500,,0
+alkotmany,Alkotmány utca,47.3857959,18.2166499,,OSM node 7456955499,,0
+majus,Május 1. utca,47.3862924,18.2213294,,OSM node 7456955498,,0
+banyasz,Bányász vigadó,47.3825586,18.2231318,,OSM node 7456955497,,0
+szechenyi,Széchenyi utca,47.3758802,18.2223165,,OSM node 3474939160,,0
+monus_w,Mónus Illés utca,47.3784994,18.1992066,,OSM node 13888793576,,0
+monus_e,Mónus Illés utca,47.3780834,18.1985575,,OSM node 13888793575,,0
+akai_w,Akai úti bevásárlóközpont,47.3756986,18.1881532,,Operator stop directory and OSM node 7456955510 (inferred),,0
+akai_e,Akai úti bevásárlóközpont,47.376506,18.192979,,Operator stop directory and OSM junction (estimated pole),,0
+hammerstein_s,Hammerstein utca,47.3733900,18.1870884,,OSM node 7456955509,,0
+hammerstein_n,Hammerstein utca,47.373385,18.187716,,Estimated opposite-side pole on Hammerstein utca,,0
+rail_s,Vasútállomás,47.369395,18.189215,,Operator railway-station map (estimated coordinates),,0
+rail_n,Vasútállomás,47.369713,18.188905,,Operator railway-station map (estimated coordinates),,0
