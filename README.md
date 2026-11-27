@@ -6,6 +6,10 @@
 
 A GTFS-adatcsomag a 2025. április 28-tól érvényes móri helyi autóbusz-menetrend közösségi átirata. Az 1-es, 1A, 2-es és 3-as vonal 44 járatát és 39 fel- és leszállóhelyét tartalmazza. Az adatcsomag megőrzi az irányonkénti útvonalakat, az egy járaton belül ismételten érintett megállókat és a Zimmermann iskolát érintő betéréseket. A szolgáltatási naptár 2025. április 28-tól 2027. augusztus 31-ig tart, mindkét napot beleértve.
 
+### MenetrendGO-változat
+
+**[mor-gtfs-menetrendgo.zip](https://github.com/matepazy/mor-gtfs/releases/latest/download/mor-gtfs-menetrendgo.zip)** ugyanezeket a járatokat tartalmazza, de a megállók a MÁVPlusz azonosítóit és neveit használják, így a MenetrendGO a helyi buszokat az élő adatok mellé tudja illeszteni. A közös megállók (például a „Vértes Áruház (Piac)”, amely a MÁVPlusz-ban „Mór, VÉRTES Áruház”) a MÁVPlusz-azonosítót kapják, a csak helyi megállók „Mór, ” előtagot, a vasútállomás megállói pedig a MÁVPlusz „Mór” állomásához tartoznak. A megfeleltetést a `menetrendgo_stops.csv` tartalmazza.
+
 ## Licencek
 
 | Mire vonatkozik? | Licenc |
@@ -17,7 +21,7 @@ A megállóhely-adatbázis OpenStreetMap-adatokat is tartalmaz. © OpenStreetMap
 
 ## Az adatcsomag előállítása
 
-A projekt gyökérkönyvtárában futtasd a `python build_gtfs.py` parancsot. A program a Python szabványos könyvtárát használja, és hálózati kapcsolat nélkül állítja elő a ZIP-fájlt a `timetable.json` és a `stops.csv` alapján.
+A projekt gyökérkönyvtárában futtasd a `python build_gtfs.py` parancsot. A program a Python szabványos könyvtárát használja, és hálózati kapcsolat nélkül állítja elő a két ZIP-fájlt a `timetable.json`, a `stops.csv` és a `menetrendgo_stops.csv` alapján.
 
 A `timetable.json` a közzétett indulási időpontokat és a megállók első induláshoz viszonyított percértékeit tartalmazza útvonalváltozatonként. A PDF köztes megállónként egyetlen időpontot közöl, ezért a GTFS-ben az érkezési és az indulási idő ott megegyezik. A vonalhálózati térkép sematikus, így az adatcsomag megállósorrendeket tartalmaz, utcaszintű nyomvonalak nélkül.
 

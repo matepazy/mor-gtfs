@@ -10,6 +10,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent
 SITE = "https://helyi.morikozlekedes.hu"
 PROJECT = "https://github.com/matepazy/mor-gtfs"
+# MenetrendGO variant: the railway station that the local stops "Vasútállomás" belong to, as MÁVPlusz names it.
+MENETRENDGO_STATIONS = {"1:005503731": ("Mór", "47.369167", "18.189167")}
 WEEKDAYS = "monday tuesday wednesday thursday friday saturday sunday".split()
 ROUTES = {
     "1": ("169849", "FFFFFF"),
@@ -114,7 +116,38 @@ def trip_tables(patterns, stops):
     return trips, stop_times
 
 
-def build_feed():
+def menetrendgo_stops(stop_rows, trips, stop_times):
+    """Rename the feed to MÁVPlusz stop identity: shared stops take the MÁVPlusz ID and name, local-only stops get the
+    "Mór, " town prefix, and the railway-station stops become platforms of the MÁVPlusz station."""
+    with (ROOT / "menetrendgo_stops.csv").open(encoding="utf-8", newline="") as source:
+        mapping = {row["stop_id"]: row for row in csv.DictReader(source)}
+    if mapping.keys() != {row["stop_id"] for row in stop_rows}:
+        raise ValueError("menetrendgo_stops.csv must list every stop in stops.csv")
+    ids = {old: row["menetrendgo_stop_id"] for old, row in mapping.items()}
+    if len(set(ids.values())) != len(ids) or set(ids.values()) & MENETRENDGO_STATIONS.keys():
+        raise ValueError("Duplicate MenetrendGO stop IDs")
+    renamed = [
+        {**row, "stop_id": ids[row["stop_id"]], "stop_name": mapping[row["stop_id"]]["menetrendgo_stop_name"],
+         "parent_station": mapping[row["stop_id"]]["menetrendgo_parent_station"] or ids.get(row["parent_station"], "")}
+        for row in stop_rows
+    ]
+    renamed += [
+        {"stop_id": stop_id, "stop_name": name, "stop_lat": lat, "stop_lon": lon, "platform_code": "",
+         "parent_station": "", "location_type": "1"}
+        for stop_id, (name, lat, lon) in MENETRENDGO_STATIONS.items()
+    ]
+    known = {row["stop_id"] for row in renamed}
+    if any(row["parent_station"] and row["parent_station"] not in known for row in renamed):
+        raise ValueError("Unknown MenetrendGO parent station")
+    # Trip IDs get the feed's namespace, and headsigns follow the renamed terminus (without the town).
+    last_stop = {trip: stop for trip, _, _, stop, *_ in stop_times}
+    names = {row["stop_id"]: (lambda n: n[:1].upper() + n[1:])(row["menetrendgo_stop_name"].removeprefix("Mór, ")) for row in mapping.values()}
+    trips = [(route, service, f"mor:{trip}", names[last_stop[trip]], direction) for route, service, trip, _, direction in trips]
+    stop_times = [(f"mor:{trip}", arrival, departure, ids[stop], *rest) for trip, arrival, departure, stop, *rest in stop_times]
+    return renamed, trips, stop_times
+
+
+def build_feed(variant=""):
     data = json.loads((ROOT / "timetable.json").read_text(encoding="utf-8"))
     with (ROOT / "stops.csv").open(encoding="utf-8", newline="") as source:
         stop_rows = list(csv.DictReader(source))
@@ -123,6 +156,8 @@ def build_feed():
         raise ValueError("Duplicate stop IDs in stops.csv")
 
     trips, stop_times = trip_tables(data["patterns"], stops)
+    if variant == "menetrendgo":
+        stop_rows, trips, stop_times = menetrendgo_stops(stop_rows, trips, stop_times)
     calendar, exceptions = service_calendar(data["calendar"])
     stop_fields = ("stop_id", "stop_name", "stop_lat", "stop_lon", "platform_code", "parent_station", "location_type")
     tables = {
@@ -152,12 +187,13 @@ def build_feed():
         ),
         "licenses.txt": (("licensed_table_name", "license_spdx_id"), [("stops", "ODbL-1.0")]),
     }
-    output = ROOT / "mor-gtfs.zip"
+    output = ROOT / ("mor-gtfs.zip" if not variant else f"mor-gtfs-{variant}.zip")
     with ZipFile(output, "w") as archive:
         for filename, (header, rows) in tables.items():
             archive.writestr(ZipInfo(filename), csv_bytes(header, rows), compress_type=ZIP_DEFLATED)
-    print(f"{output.name}: {len(ROUTES)} routes, {len(stops)} stops, {len(trips)} trips, {len(stop_times)} stop times")
+    print(f"{output.name}: {len(ROUTES)} routes, {len(stop_rows)} stops, {len(trips)} trips, {len(stop_times)} stop times")
 
 
 if __name__ == "__main__":
     build_feed()
+    build_feed("menetrendgo")
